@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Guide - SEO Tools Specialist</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    .guide-container { max-width: 900px; margin: 0 auto; padding: 2rem 1.5rem; }
+    .guide-header { text-align: center; padding: 3rem 2rem 2rem; background: linear-gradient(135deg, rgba(37,99,235,0.1), rgba(139,92,246,0.1)); }
+    .guide-header h1 { font-size: 2.2rem; color: var(--text-bright); margin-bottom: 0.5rem; }
+    .guide-header p { color: var(--text-muted); font-size: 1.1rem; }
+
+    .guide-nav { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+    .guide-nav h2 { font-size: 1.1rem; color: var(--text-bright); margin-bottom: 1rem; }
+    .guide-nav-list { list-style: none; columns: 2; column-gap: 2rem; }
+    .guide-nav-list li { margin-bottom: 0.5rem; break-inside: avoid; }
+    .guide-nav-list a { color: var(--primary-light); text-decoration: none; font-size: 0.9rem; transition: color 0.2s; }
+    .guide-nav-list a:hover { color: var(--text-bright); text-decoration: underline; }
+
+    .guide-section { background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+    .guide-section h2 { font-size: 1.3rem; color: var(--text-bright); margin-bottom: 0.25rem; display: flex; align-items: center; gap: 0.5rem; }
+    .guide-section .tool-num { font-size: 0.75rem; background: var(--primary); color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-weight: 700; }
+    .guide-section .tool-desc-guide { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem; font-style: italic; }
+
+    .guide-step { background: var(--bg-input); border-radius: 8px; padding: 1rem; margin-bottom: 1rem; }
+    .guide-step h3 { color: var(--primary-light); font-size: 0.95rem; margin-bottom: 0.5rem; }
+    .guide-step p, .guide-step li { color: var(--text); font-size: 0.9rem; line-height: 1.6; }
+    .guide-step ol, .guide-step ul { padding-left: 1.25rem; margin-top: 0.35rem; }
+    .guide-step li { margin-bottom: 0.3rem; }
+
+    .guide-tip { background: rgba(34,197,94,0.1); border-left: 3px solid var(--success); border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin-top: 0.75rem; }
+    .guide-tip strong { color: var(--success); }
+
+    .guide-warning { background: rgba(234,179,8,0.1); border-left: 3px solid var(--warning); border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin-top: 0.75rem; }
+    .guide-warning strong { color: var(--warning); }
+
+    .guide-code { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 0.75rem 1rem; font-family: 'Cascadia Code', 'Fira Code', monospace; font-size: 0.8rem; color: var(--success); overflow-x: auto; white-space: pre-wrap; word-break: break-all; margin-top: 0.5rem; }
+
+    .guide-table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; font-size: 0.85rem; }
+    .guide-table th { text-align: left; padding: 0.5rem; border-bottom: 2px solid var(--border); color: var(--text-muted); font-weight: 600; }
+    .guide-table td { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--border); color: var(--text); }
+
+    .guide-badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; margin-left: 0.35rem; }
+    .badge-new { background: rgba(37,99,235,0.2); color: var(--primary-light); }
+
+    @media (max-width: 640px) {
+      .guide-nav-list { columns: 1; }
+      .guide-header h1 { font-size: 1.6rem; }
+      .guide-container { padding: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="guide-header">
+  <h1>📖 User Guide</h1>
+  <p>Panduan lengkap menggunakan 16 Tools SEO Marketing Specialist</p>
+</header>
+
+<main class="guide-container">
+
+  <!-- DAFTAR ISI -->
+  <nav class="guide-nav">
+    <h2>Daftar Isi</h2>
+    <ol class="guide-nav-list">
+      <li><a href="#tool-1">1. Meta Tag Generator</a></li>
+      <li><a href="#tool-2">2. Google SERP Preview <span class="guide-badge badge-new">NEW</span></a></li>
+      <li><a href="#tool-3">3. Keyword Density Checker</a></li>
+      <li><a href="#tool-4">4. SEO Content Analyzer</a></li>
+      <li><a href="#tool-5">5. Keyword Research Tool <span class="guide-badge badge-new">NEW</span></a></li>
+      <li><a href="#tool-6">6. Robots.txt Generator</a></li>
+      <li><a href="#tool-7">7. XML Sitemap Generator</a></li>
+      <li><a href="#tool-8">8. Schema Markup Generator</a></li>
+      <li><a href="#tool-9">9. Heading Structure Checker</a></li>
+      <li><a href="#tool-10">10. Word Counter & Text Analyzer</a></li>
+      <li><a href="#tool-11">11. Link Checker</a></li>
+      <li><a href="#tool-12">12. Backlink Analyzer <span class="guide-badge badge-new">NEW</span></a></li>
+      <li><a href="#tool-13">13. Page Speed Analyzer <span class="guide-badge badge-new">NEW</span></a></li>
+      <li><a href="#tool-14">14. Mobile Friendly Checker <span class="guide-badge badge-new">NEW</span></a></li>
+      <li><a href="#tool-15">15. Social Media Preview <span class="guide-badge badge-new">NEW</span></a></li>
+      <li><a href="#tool-16">16. Readability Checker</a></li>
+      <li><a href="#tips">Tips Umum SEO</a></li>
+    </ol>
+  </nav>
+
+  <!-- TOOL 1 -->
+  <section class="guide-section" id="tool-1">
+    <h2><span class="tool-num">01</span> Meta Tag Generator</h2>
+    <p class="tool-desc-guide">Generate kode meta tag lengkap untuk halaman website Anda.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Isi <strong>Title Tag</strong> dengan judul halaman (ideal: 50-60 karakter). Gunakan keyword utama di awal.</li>
+        <li>Isi <strong>Meta Description</strong> dengan deskripsi menarik (ideal: 150-160 karakter).</li>
+        <li>Isi <strong>Keywords</strong> dengan keyword relevan, dipisah koma.</li>
+        <li>Isi <strong>Author</strong> dengan nama penulis (opsional).</li>
+        <li>Isi <strong>URL</strong> dengan canonical URL halaman.</li>
+        <li>Isi <strong>Image URL</strong> untuk OG Image (opsional, minimal 1200x630px).</li>
+        <li>Pilih <strong>Robots</strong> setting (Index/NoIndex).</li>
+        <li>Klik <strong>Generate Meta Tags</strong>.</li>
+        <li>Copy hasilnya dan paste ke bagian <code>&lt;head&gt;</code> HTML Anda.</li>
+      </ol>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Gunakan character counter yang tersedia. Title yang ideal adalah 50-60 karakter agar tidak terpotong di Google. Description idealnya 150-160 karakter.
+    </div>
+  </section>
+
+  <!-- TOOL 2 -->
+  <section class="guide-section" id="tool-2">
+    <h2><span class="tool-num">02</span> Google SERP Preview <span class="guide-badge badge-new">NEW</span></h2>
+    <p class="tool-desc-guide">Preview tampilan halaman Anda di hasil pencarian Google secara real-time.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Isi <strong>Title</strong> dengan judul halaman. Preview akan update otomatis.</li>
+        <li>Isi <strong>URL</strong> dengan URL halaman.</li>
+        <li>Isi <strong>Meta Description</strong> dengan deskripsi halaman.</li>
+        <li>Perhatikan preview Google di bawah form - semua input diupdate secara real-time.</li>
+        <li>Lihat tips di bawah preview untuk mengetahui apakah title/description sudah optimal.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Membaca Hasil</h3>
+      <ul>
+        <li><span style="color:var(--success)">✓ Title length optimal</span> = 30-60 karakter</li>
+        <li><span style="color:var(--warning)">⚠ Title terlalu pendek</span> = Kurang dari 30 karakter</li>
+        <li><span style="color:var(--danger)">⚠ Title terlalu panjang</span> = Lebih dari 60 karakter (akan terpotong)</li>
+        <li>Description idealnya 120-160 karakter.</li>
+      </ul>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Tool ini membantu Anda memastikan title dan description terlihat sempurna sebelum dipublish.
+    </div>
+  </section>
+
+  <!-- TOOL 3 -->
+  <section class="guide-section" id="tool-3">
+    <h2><span class="tool-num">03</span> Keyword Density Checker</h2>
+    <p class="tool-desc-guide">Analisis kepadatan keyword dan frekuensi kata dalam teks.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Masukkan <strong>Target Keyword</strong> yang ingin dianalisis.</li>
+        <li>Paste <strong>Teks/Konten</strong> ke dalam textarea.</li>
+        <li>Klik <strong>Analisis</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Membaca Hasil</h3>
+      <ul>
+        <li><strong>Keyword Density</strong>: Persentase kemunculan keyword. Ideal: 1-2.5%.</li>
+        <li><span style="color:var(--danger)">Terlalu Tinggi (&gt;3%)</span> = Keyword stuffing, bisa kena penalty.</li>
+        <li><span style="color:var(--warning)">Terlalu Rendah (&lt;0.5%)</span> = Keyword kurang kuat.</li>
+        <li><strong>Top 15 Kata</strong>: Frekuensi kata paling sering muncul dalam teks.</li>
+      </ul>
+    </div>
+
+    <div class="guide-warning">
+      <strong>Peringatan:</strong> Keyword stuffing (density &gt;3%) bisa menyebabkan penalti dari Google. Pertahankan density 1-2.5%.
+    </div>
+  </section>
+
+  <!-- TOOL 4 -->
+  <section class="guide-section" id="tool-4">
+    <h2><span class="tool-num">04</span> SEO Content Analyzer</h2>
+    <p class="tool-desc-guide">Analisis keseluruhan SEO score konten Anda (0-100).</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Isi <strong>Title</strong> dengan judul halaman.</li>
+        <li>Isi <strong>Meta Description</strong>.</li>
+        <li>Isi <strong>Target Keyword</strong>.</li>
+        <li>Paste <strong>Konten/Body Text</strong> (bisa HTML atau plain text).</li>
+        <li>Isi <strong>URL</strong> halaman.</li>
+        <li>Klik <strong>Analisis SEO Score</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Dianalisis</h3>
+      <table class="guide-table">
+        <tr><th>Check</th><th>Nilai</th></tr>
+        <tr><td>Title length (30-60 char)</td><td>+15 pts</td></tr>
+        <tr><td>Keyword di Title</td><td>+10 pts</td></tr>
+        <tr><td>Description length (120-160 char)</td><td>+15 pts</td></tr>
+        <tr><td>Keyword di Description</td><td>+10 pts</td></tr>
+        <tr><td>Word count 300+ kata</td><td>+10 pts</td></tr>
+        <tr><td>Keyword muncul 3x+ di konten</td><td>+10 pts</td></tr>
+        <tr><td>H1 & H2 tag ada</td><td>+10 pts</td></tr>
+        <tr><td>Keyword di URL</td><td>+10 pts</td></tr>
+        <tr><td>Gambar ada alt text</td><td>+5 pts</td></tr>
+        <tr><td>Paragraf (&lt;p&gt;) ada</td><td>+5 pts</td></tr>
+      </table>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Target score minimal 70 untuk SEO yang baik. Perbaiki item yang ditandai ❌ terlebih dahulu.
+    </div>
+  </section>
+
+  <!-- TOOL 5 -->
+  <section class="guide-section" id="tool-5">
+    <h2><span class="tool-num">05</span> Keyword Research Tool <span class="guide-badge badge-new">NEW</span></h2>
+    <p class="tool-desc-guide">Generate ide keyword, long-tail keyword, dan analisis search intent.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Masukkan <strong>Seed Keyword</strong> (keyword dasar, contoh: "seo marketing").</li>
+        <li>Pilih <strong>Tujuan/Search Intent</strong>:
+          <ul>
+            <li><strong>Semua Intent</strong> - Generate semua jenis keyword</li>
+            <li><strong>Informational</strong> - Untuk artikel/panduan ("cara", "tutorial")</li>
+            <li><strong>Commercial</strong> - Untuk review/perbandingan ("terbaik", "vs")</li>
+            <li><strong>Transactional</strong> - Untuk jualan ("beli", "promo")</li>
+            <li><strong>Navigational</strong> - Untuk brand awareness</li>
+          </ul>
+        </li>
+        <li>Pilih <strong>Lokasi Target</strong> (Indonesia atau Global/English).</li>
+        <li>Klik <strong>Generate Keywords</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Hasil Yang Didapat</h3>
+      <ul>
+        <li><strong>Main Keywords</strong> - Variasi keyword utama</li>
+        <li><strong>Long-Tail Keywords</strong> - Keyword spesifik, lebih mudah ranking</li>
+        <li><strong>Question Keywords</strong> - Untuk featured snippet ("apa itu...", "bagaimana cara...")</li>
+        <li><strong>Commercial & Transactional</strong> - Untuk landing page penjualan</li>
+        <li><strong>Related/LSI Keywords</strong> - Keyword pendukung untuk konten</li>
+      </ul>
+      <p style="margin-top:0.5rem;font-size:0.85rem;color:var(--text-muted)">
+        Setiap keyword ditandai badge intent: <span style="color:var(--success)">INFO</span>, <span style="color:var(--warning)">COMM</span>, <span style="color:var(--danger)">TRANS</span>, <span style="color:var(--accent)">NAV</span>
+      </p>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Klik tag keyword untuk copy satu per satu, atau gunakan tombol "Copy All Keywords" untuk copy semua sekaligus.
+    </div>
+  </section>
+
+  <!-- TOOL 6 -->
+  <section class="guide-section" id="tool-6">
+    <h2><span class="tool-num">06</span> Robots.txt Generator</h2>
+    <p class="tool-desc-guide">Generate file robots.txt untuk mengontrol akses crawler.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Isi <strong>Website URL</strong>.</li>
+        <li>Pilih <strong>User-agent</strong> (All, Googlebot, Bingbot, dll).</li>
+        <li>Centang folder yang ingin di-block.</li>
+        <li>Isi <strong>Sitemap URL</strong> (opsional).</li>
+        <li>Isi <strong>Crawl-delay</strong> untuk membatasi kecepatan crawl (opsional).</li>
+        <li>Klik <strong>Generate Robots.txt</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Opsi Yang Tersedia</h3>
+      <table class="guide-table">
+        <tr><th>Opsi</th><th>Fungsi</th></tr>
+        <tr><td>Allow All</td><td>Izinkan semua halaman diakses</td></tr>
+        <tr><td>Block /admin/</td><td>Block halaman admin</td></tr>
+        <tr><td>Block /private/</td><td>Block halaman privat</td></tr>
+        <tr><td>Block /cgi-bin/</td><td>Block script CGI</td></tr>
+        <tr><td>Block /tmp/</td><td>Block folder temporary</td></tr>
+      </table>
+    </div>
+
+    <div class="guide-warning">
+      <strong>Peringatan:</strong> Hati-hati menggunakan NoIndex/Block. Jangan block halaman yang ingin di-index Google!
+    </div>
+  </section>
+
+  <!-- TOOL 7 -->
+  <section class="guide-section" id="tool-7">
+    <h2><span class="tool-num">07</span> XML Sitemap Generator</h2>
+    <p class="tool-desc-guide">Generate sitemap.xml untuk memudahkan crawler mengindex halaman.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Masukkan URL halaman satu per satu.</li>
+        <li>Untuk setiap URL, pilih <strong>Priority</strong> (1.0 = sangat penting, 0.2 = rendah).</li>
+        <li>Pilih <strong>Change Frequency</strong> (seberapa sering konten berubah).</li>
+        <li>Klik <strong>+ Tambah URL</strong> untuk menambah halaman lain.</li>
+        <li>Klik <strong>Generate Sitemap</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Panduan Priority</h3>
+      <table class="guide-table">
+        <tr><th>Priority</th><th>Penggunaan</th></tr>
+        <tr><td>1.0</td><td>Beranda / halaman paling penting</td></tr>
+        <tr><td>0.8</td><td>Halaman produk / layanan utama</td></tr>
+        <tr><td>0.6</td><td>Halaman kategori / artikel</td></tr>
+        <tr><td>0.4</td><td>Halaman arsip / tag</td></tr>
+        <tr><td>0.2</td><td>Halaman minor / arsip lama</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOOL 8 -->
+  <section class="guide-section" id="tool-8">
+    <h2><span class="tool-num">08</span> Schema Markup Generator</h2>
+    <p class="tool-desc-guide">Generate structured data JSON-LD untuk rich snippets di Google.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Pilih <strong>Schema Type</strong> yang sesuai:</li>
+      </ol>
+      <table class="guide-table">
+        <tr><th>Type</th><th>Untuk</th></tr>
+        <tr><td>Article</td><td>Artikel blog, berita</td></tr>
+        <tr><td>LocalBusiness</td><td>Bisnis lokal (toko, restoran)</td></tr>
+        <tr><td>Product</td><td>Halaman produk</td></tr>
+        <tr><td>FAQ</td><td>Halaman FAQ</td></tr>
+        <tr><td>HowTo</td><td>Panduan langkah demi langkah</td></tr>
+        <tr><td>Organization</td><td>Profil organisasi/perusahaan</td></tr>
+      </table>
+      <ol start="2">
+        <li>Isi semua field yang muncul (berubah sesuai type).</li>
+        <li>Klik <strong>Generate Schema</strong>.</li>
+        <li>Copy kode JSON-LD dan paste ke <code>&lt;head&gt;</code> HTML.</li>
+      </ol>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Validasi kode schema di <a href="https://search.google.com/test/rich-results" target="_blank" style="color:var(--primary-light)">Google Rich Results Test</a> sebelum digunakan.
+    </div>
+  </section>
+
+  <!-- TOOL 9 -->
+  <section class="guide-section" id="tool-9">
+    <h2><span class="tool-num">09</span> Heading Structure Checker</h2>
+    <p class="tool-desc-guide">Periksa struktur heading H1-H6 dari kode HTML.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste kode HTML ke dalam textarea.</li>
+        <li>Klik <strong>Periksa Heading</strong>.</li>
+        <li>Lihat tree struktur heading dan issues yang ditemukan.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Diperiksa</h3>
+      <ul>
+        <li>Jumlah H1 (ideal: hanya 1)</li>
+        <li>Struktur hierarki (H1 → H2 → H3, tidak boleh skip level)</li>
+        <li>Heading jump (contoh: H1 langsung ke H3)</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TOOL 10 -->
+  <section class="guide-section" id="tool-10">
+    <h2><span class="tool-num">10</span> Word Counter & Text Analyzer</h2>
+    <p class="tool-desc-guide">Hitung kata, karakter, kalimat, paragraf, dan waktu baca secara real-time.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste atau ketik teks ke dalam textarea.</li>
+        <li>Stats akan update otomatis saat Anda mengetik.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Dihitung</h3>
+      <table class="guide-table">
+        <tr><th>Metric</th><th>Penjelasan</th></tr>
+        <tr><td>Kata</td><td>Jumlah total kata</td></tr>
+        <tr><td>Karakter</td><td>Jumlah karakter termasuk spasi</td></tr>
+        <tr><td>Tanpa Spasi</td><td>Jumlah karakter tanpa spasi</td></tr>
+        <tr><td>Kalimat</td><td>Jumlah kalimat</td></tr>
+        <tr><td>Paragraf</td><td>Jumlah paragraf</td></tr>
+        <tr><td>Waktu Baca</td><td>Estimasi waktu baca (200 kata/menit)</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOOL 11 -->
+  <section class="guide-section" id="tool-11">
+    <h2><span class="tool-num">11</span> Link Checker</h2>
+    <p class="tool-desc-guide">Ekstrak dan analisis semua link dari kode HTML.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste kode HTML ke dalam textarea.</li>
+        <li>Klik <strong>Cek Links</strong>.</li>
+        <li>Lihat statistik dan daftar semua link.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Dianalisis</h3>
+      <ul>
+        <li><strong>Total Links</strong> - Jumlah semua link</li>
+        <li><strong>Internal</strong> - Link ke domain sendiri</li>
+        <li><strong>External</strong> - Link ke domain lain</li>
+        <li><strong>Nofollow</strong> - Link dengan rel="nofollow"</li>
+        <li>Anchor text setiap link</li>
+        <li>Status dofollow/nofollow</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- TOOL 12 -->
+  <section class="guide-section" id="tool-12">
+    <h2><span class="tool-num">12</span> Backlink Analyzer <span class="guide-badge badge-new">NEW</span></h2>
+    <p class="tool-desc-guide">Analisis profil backlink untuk audit SEO off-page.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste <strong>HTML Content</strong> dari halaman yang berisi link ke website Anda.</li>
+        <li>Masukkan <strong>Target Domain</strong> Anda (contoh: example.com).</li>
+        <li>Klik <strong>Analisis Backlink</strong>.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Dianalisis</h3>
+      <ul>
+        <li><strong>Backlink Quality Score</strong> - Skor 0-100 berdasarkan dofollow ratio dan domain diversity</li>
+        <li><strong>Dofollow/Nofollow Ratio</strong> - Perbandingan link dofollow vs nofollow</li>
+        <li><strong>Anchor Text Distribution</strong> - Frekuensi anchor text yang digunakan</li>
+        <li><strong>Unique Domains</strong> - Jumlah domain unik yang link ke Anda</li>
+        <li><strong>Sponsored/UGC links</strong> - Link berbayar atau user-generated</li>
+        <li><strong>Exact Match Warning</strong> - Peringatan jika terlalu banyak exact match anchor</li>
+      </ul>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Backlink profile yang sehat memiliki dofollow ratio &gt;50%, banyak unique domains, dan anchor text yang bervariasi. Hindari terlalu banyak exact match anchor text.
+    </div>
+  </section>
+
+  <!-- TOOL 13 -->
+  <section class="guide-section" id="tool-13">
+    <h2><span class="tool-num">13</span> Page Speed Analyzer <span class="guide-badge badge-new">NEW</span></h2>
+    <p class="tool-desc-guide">Analisis elemen HTML yang mempengaruhi kecepatan loading halaman.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste <strong>HTML Content</strong> lengkap halaman ke dalam textarea.</li>
+        <li>Klik <strong>Analisis Kecepatan</strong>.</li>
+        <li>Lihat score, masalah, dan rekomendasi perbaikan.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Diperiksa</h3>
+      <table class="guide-table">
+        <tr><th>Item</th><th>Masalah</th></tr>
+        <tr><td>Render-blocking scripts</td><td>Script tanpa async/defer</td></tr>
+        <tr><td>CSS files</td><td>Terlalu banyak CSS external</td></tr>
+        <tr><td>Lazy loading</td><td>Gambar tanpa loading="lazy"</td></tr>
+        <tr><td>Gambar dimensions</td><td>Gambar tanpa width/height (CLS)</td></tr>
+        <tr><td>Inline CSS/JS</td><td>Inline styles/scripts berlebihan</td></tr>
+        <tr><td>Resource hints</td><td>Tidak ada preconnect/dns-prefetch</td></tr>
+        <tr><td>Font loading</td><td>Google Fonts tanpa font-display</td></tr>
+        <tr><td>HTML size</td><td>HTML terlalu besar</td></tr>
+      </table>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Score 80+ = sangat baik. Gunakan async/defer pada script, lazy load gambar, dan preconnect untuk resource penting.
+    </div>
+  </section>
+
+  <!-- TOOL 14 -->
+  <section class="guide-section" id="tool-14">
+    <h2><span class="tool-num">14</span> Mobile Friendly Checker <span class="guide-badge badge-new">NEW</span></h2>
+    <p class="tool-desc-guide">Periksa apakah HTML sudah mobile-friendly dan responsive.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste <strong>HTML Content</strong> (termasuk bagian <code>&lt;head&gt;</code>).</li>
+        <li>Klik <strong>Cek Mobile Friendly</strong>.</li>
+        <li>Lihat score dan checklist mobile readiness.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Yang Diperiksa</h3>
+      <table class="guide-table">
+        <tr><th>Item</th><th>Target</th></tr>
+        <tr><td>Meta viewport</td><td>Harus ada width=device-width</td></tr>
+        <tr><td>Media queries</td><td>Minimal 3+ breakpoint</td></tr>
+        <tr><td>Flexbox/Grid</td><td>Responsive layout</td></tr>
+        <tr><td>Responsive images</td><td>srcset/sizes attributes</td></tr>
+        <tr><td>Fixed widths</td><td>Tidak ada width &gt;600px</td></tr>
+        <tr><td>Fluid typography</td><td>clamp/min/max font-size</td></tr>
+        <tr><td>Touch icons</td><td>Apple touch icon</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <!-- TOOL 15 -->
+  <section class="guide-section" id="tool-15">
+    <h2><span class="tool-num">15</span> Social Media Preview <span class="guide-badge badge-new">NEW</span></h2>
+    <p class="tool-desc-guide">Preview tampilan link di Facebook, Twitter/X, dan WhatsApp.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Isi <strong>Title</strong>, <strong>URL</strong>, <strong>Description</strong>, dan <strong>Image URL</strong>.</li>
+        <li>Preview akan update otomatis untuk ketiga platform.</li>
+        <li>Klik <strong>Generate OG Meta Tags</strong> untuk mendapatkan kode meta tags.</li>
+        <li>Copy kode OG tags dan paste ke <code>&lt;head&gt;</code> HTML.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Ukuran Gambar Ideal</h3>
+      <table class="guide-table">
+        <tr><th>Platform</th><th>Ukuran Ideal</th><th>Aspect Ratio</th></tr>
+        <tr><td>Facebook</td><td>1200 x 630 px</td><td>1.91:1</td></tr>
+        <tr><td>Twitter/X</td><td>1200 x 628 px</td><td>1.91:1</td></tr>
+        <tr><td>WhatsApp</td><td>1200 x 630 px</td><td>1.91:1</td></tr>
+      </table>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Selalu upload gambar dengan ukuran minimal 1200x630px. Gambar yang terlalu kecil tidak akan tampil dengan baik di social media.
+    </div>
+  </section>
+
+  <!-- TOOL 16 -->
+  <section class="guide-section" id="tool-16">
+    <h2><span class="tool-num">16</span> Readability Checker</h2>
+    <p class="tool-desc-guide">Analisis keterbacaan konten menggunakan Flesch Reading Ease.</p>
+
+    <div class="guide-step">
+      <h3>Cara Menggunakan</h3>
+      <ol>
+        <li>Paste <strong>Teks/Konten</strong> ke dalam textarea.</li>
+        <li>Klik <strong>Analisis Keterbacaan</strong>.</li>
+        <li>Lihat score dan detail analisis.</li>
+      </ol>
+    </div>
+
+    <div class="guide-step">
+      <h3>Skala Flesch Reading Ease</h3>
+      <table class="guide-table">
+        <tr><th>Score</th><th>Level</th><th>Penjelasan</th></tr>
+        <tr><td style="color:var(--success)">80-100</td><td>Sangat Mudah</td><td>Mudah dipahami semua orang</td></tr>
+        <tr><td style="color:var(--success)">60-79</td><td>Mudah</td><td>Cocok untuk konten umum</td></tr>
+        <tr><td style="color:var(--warning)">40-59</td><td>Sedang</td><td>Cocok untuk konten profesional</td></tr>
+        <tr><td style="color:var(--danger)">20-39</td><td>Sulit</td><td>Konten akademik/teknis</td></tr>
+        <tr><td style="color:var(--danger)">0-19</td><td>Sangat Sulit</td><td>Sulit dipahami</td></tr>
+      </table>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Tips:</strong> Untuk konten marketing/blog, target score 60-80 agar mudah dibaca oleh audiens luas.
+    </div>
+  </section>
+
+  <!-- TIPS UMUM -->
+  <section class="guide-section" id="tips">
+    <h2>🎯 Tips Umum SEO Marketing</h2>
+
+    <div class="guide-step">
+      <h3>Checklist SEO On-Page</h3>
+      <ul>
+        <li>Title tag 50-60 karakter dengan keyword di awal</li>
+        <li>Meta description 150-60 karakter, menarik dan mengandung CTA</li>
+        <li>URL pendek dan mengandung keyword</li>
+        <li>H1 hanya 1 per halaman, mengandung keyword</li>
+        <li>Keyword density 1-2.5%</li>
+        <li>Konten minimal 300 kata (ideal: 1000+ kata)</li>
+        <li>Semua gambar ada alt text</li>
+        <li>Internal linking antar halaman</li>
+        <li>Schema markup untuk rich snippets</li>
+      </ul>
+    </div>
+
+    <div class="guide-step">
+      <h3>Rekomendasi Workflow</h3>
+      <ol>
+        <li><strong>Riset Keyword</strong> → Gunakan Keyword Research Tool</li>
+        <li><strong>Tulis Konten</strong> → Target 1000+ kata, density 1-2.5%</li>
+        <li><strong>Cek Readability</strong> → Target score 60-80</li>
+        <li><strong>Generate Meta Tags</strong> → Gunakan Meta Tag Generator</li>
+        <li><strong>Preview di Google</strong> → Gunakan SERP Preview</li>
+        <li><strong>Preview di Social Media</strong> → Gunakan Social Media Preview</li>
+        <li><strong>Generate Schema</strong> → Pilih type yang sesuai</li>
+        <li><strong>Cek Mobile Friendly</strong> → Pastikan responsive</li>
+        <li><strong>Analyze Page Speed</strong> → Perbaiki masalah speed</li>
+        <li><strong>Submit Sitemap</strong> → Generate & submit ke Google Search Console</li>
+        <li><strong>Monitor Backlinks</strong> → Gunakan Backlink Analyzer secara berkala</li>
+      </ol>
+    </div>
+
+    <div class="guide-tip">
+      <strong>Penting:</strong> Semua tools berjalan 100% di browser Anda. Tidak ada data yang dikirim ke server manapun. Aman untuk data sensitif.
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>SEO Tools Specialist User Guide &copy; 2026</p>
+</footer>
+
+</body>
+</html>

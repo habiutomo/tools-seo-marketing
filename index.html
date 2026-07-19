@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SEO Tools Specialist</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-brand">🔍 SEO Tools Specialist <a href="guide.html" target="_blank" style="font-size:0.7rem;color:var(--text-muted);font-weight:400;margin-left:0.5rem;text-decoration:none;">[📖 Guide]</a></div>
+  <button class="nav-toggle" id="navToggle">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#meta-tag" class="nav-link active">Meta Tag</a></li>
+    <li><a href="#serp-preview" class="nav-link">SERP Preview</a></li>
+    <li><a href="#keyword-density" class="nav-link">Keyword Density</a></li>
+    <li><a href="#seo-score" class="nav-link">SEO Score</a></li>
+    <li><a href="#keyword-research" class="nav-link">Keyword Research</a></li>
+    <li><a href="#robots-txt" class="nav-link">Robots.txt</a></li>
+    <li><a href="#sitemap" class="nav-link">Sitemap</a></li>
+    <li><a href="#schema" class="nav-link">Schema</a></li>
+    <li><a href="#heading-check" class="nav-link">Heading Check</a></li>
+    <li><a href="#word-counter" class="nav-link">Word Counter</a></li>
+    <li><a href="#link-checker" class="nav-link">Link Checker</a></li>
+    <li><a href="#backlink-analyzer" class="nav-link">Backlink Analyzer</a></li>
+    <li><a href="#page-speed" class="nav-link">Page Speed</a></li>
+    <li><a href="#mobile-check" class="nav-link">Mobile Check</a></li>
+    <li><a href="#social-preview" class="nav-link">Social Preview</a></li>
+    <li><a href="#readability" class="nav-link">Readability</a></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <h1>SEO Tools Specialist</h1>
+  <p>16 tools lengkap untuk optimasi SEO & marketing website Anda</p>
+</header>
+
+<main class="container">
+
+  <!-- META TAG GENERATOR -->
+  <section id="meta-tag" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">📝 Meta Tag Generator</h2>
+      <p class="tool-desc">Generate meta tags untuk website Anda</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Title Tag</label>
+          <input type="text" id="metaTitle" placeholder="Judul halaman (50-60 karakter)" maxlength="70">
+          <span class="char-count" id="metaTitleCount">0/60</span>
+        </div>
+        <div class="form-group">
+          <label>Meta Description</label>
+          <textarea id="metaDesc" placeholder="Deskripsi halaman (150-160 karakter)" maxlength="170" rows="3"></textarea>
+          <span class="char-count" id="metaDescCount">0/160</span>
+        </div>
+        <div class="form-group">
+          <label>Keywords</label>
+          <input type="text" id="metaKeywords" placeholder="keyword1, keyword2, keyword3">
+        </div>
+        <div class="form-group">
+          <label>Author</label>
+          <input type="text" id="metaAuthor" placeholder="Nama author">
+        </div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="text" id="metaUrl" placeholder="https://example.com">
+        </div>
+        <div class="form-group">
+          <label>Image URL (OG Image)</label>
+          <input type="text" id="metaImage" placeholder="https://example.com/image.jpg">
+        </div>
+        <div class="form-group">
+          <label>Robots</label>
+          <select id="metaRobots">
+            <option value="index, follow">Index, Follow</option>
+            <option value="noindex, follow">NoIndex, Follow</option>
+            <option value="index, nofollow">Index, NoFollow</option>
+            <option value="noindex, nofollow">NoIndex, NoFollow</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Language</label>
+          <select id="metaLang">
+            <option value="id">Bahasa Indonesia</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+      <button class="btn btn-primary" onclick="generateMetaTags()">Generate Meta Tags</button>
+      <div class="output-area" id="metaOutput" style="display:none;">
+        <div class="output-header">
+          <h3>Hasil</h3>
+          <button class="btn btn-sm" onclick="copyOutput('metaOutput')">📋 Copy</button>
+        </div>
+        <pre><code id="metaCode"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERP PREVIEW -->
+  <section id="serp-preview" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🔍 Google SERP Preview</h2>
+      <p class="tool-desc">Preview tampilan halaman di hasil pencarian Google</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="serpTitle" placeholder="Judul halaman" oninput="updateSerpPreview()">
+        </div>
+        <div class="form-group">
+          <label>URL / Slug</label>
+          <input type="text" id="serpUrl" placeholder="https://example.com/halaman" oninput="updateSerpPreview()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Meta Description</label>
+        <textarea id="serpDesc" rows="3" placeholder="Deskripsi halaman" oninput="updateSerpPreview()"></textarea>
+      </div>
+      <div class="output-area" id="serpOutput">
+        <div class="output-header"><h3>Preview di Google</h3></div>
+        <div class="serp-preview-box" id="serpPreviewBox">
+          <div class="serp-title" id="serpPreviewTitle">Judul Halaman - Contoh Website</div>
+          <div class="serp-url" id="serpPreviewUrl">https://example.com › halaman</div>
+          <div class="serp-desc" id="serpPreviewDesc">Deskripsi halaman akan muncul di sini. Idealnya 150-160 karakter.</div>
+        </div>
+        <div class="serp-tips" id="serpTips"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYWORD DENSITY -->
+  <section id="keyword-density" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">📊 Keyword Density Checker</h2>
+      <p class="tool-desc">Analisis kepadatan keyword dalam teks</p>
+      <div class="form-group">
+        <label>Target Keyword</label>
+        <input type="text" id="kdKeyword" placeholder="Masukkan keyword utama">
+      </div>
+      <div class="form-group">
+        <label>Teks / Konten</label>
+        <textarea id="kdText" rows="8" placeholder="Paste teks konten di sini..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="checkKeywordDensity()">Analisis</button>
+      <div class="output-area" id="kdOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil Analisis</h3></div>
+        <div id="kdResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO SCORE -->
+  <section id="seo-score" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🎯 SEO Content Analyzer</h2>
+      <p class="tool-desc">Analisis SEO score dari konten Anda</p>
+      <div class="form-group">
+        <label>Title / Judul</label>
+        <input type="text" id="seoTitle" placeholder="Judul halaman">
+      </div>
+      <div class="form-group">
+        <label>Meta Description</label>
+        <textarea id="seoDesc" rows="2" placeholder="Deskripsi halaman"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Target Keyword</label>
+        <input type="text" id="seoKeyword" placeholder="Keyword utama">
+      </div>
+      <div class="form-group">
+        <label>Konten / Body Text</label>
+        <textarea id="seoContent" rows="8" placeholder="Paste konten di sini..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>URL</label>
+        <input type="text" id="seoUrl" placeholder="https://example.com/halaman">
+      </div>
+      <button class="btn btn-primary" onclick="analyzeSeoScore()">Analisis SEO Score</button>
+      <div class="output-area" id="seoOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil Analisis</h3></div>
+        <div id="seoResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- KEYWORD RESEARCH TOOL -->
+  <section id="keyword-research" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🔬 Keyword Research Tool</h2>
+      <p class="tool-desc">Generate ide keyword, long-tail keyword, dan analisis kompetitor</p>
+      <div class="form-group">
+        <label>Seed Keyword</label>
+        <input type="text" id="krSeed" placeholder="Contoh: seo marketing">
+      </div>
+      <div class="form-group">
+        <label>Tujuan (Search Intent)</label>
+        <select id="krIntent">
+          <option value="all">Semua Intent</option>
+          <option value="informational">Informational (Artikel/Panduan)</option>
+          <option value="commercial">Commercial (Review/Perbandingan)</option>
+          <option value="transactional">Transactional (Beli/Order)</option>
+          <option value="navigational">Navigational (Brand/Cari Situs)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Lokasi Target</label>
+        <select id="krLocation">
+          <option value="id">Indonesia</option>
+          <option value="en">Global (English)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" onclick="generateKeywords()">Generate Keywords</button>
+      <div class="output-area" id="krOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil Keyword Research</h3></div>
+        <div id="krResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROBOTS.TXT -->
+  <section id="robots-txt" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🤖 Robots.txt Generator</h2>
+      <p class="tool-desc">Generate file robots.txt untuk website Anda</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Website URL</label>
+          <input type="text" id="robotUrl" placeholder="https://example.com">
+        </div>
+        <div class="form-group">
+          <label>User-agent</label>
+          <select id="robotAgent">
+            <option value="*">Semua (All)</option>
+            <option value="Googlebot">Googlebot</option>
+            <option value="Bingbot">Bingbot</option>
+            <option value="Slurp">Yahoo Slurp</option>
+          </select>
+        </div>
+      </div>
+      <div class="checkbox-group">
+        <label><input type="checkbox" id="robotAllowAll" checked> Allow All</label>
+        <label><input type="checkbox" id="robotDisallowAdmin"> Block /admin/</label>
+        <label><input type="checkbox" id="robotDisallowPrivate"> Block /private/</label>
+        <label><input type="checkbox" id="robotDisallowCgi"> Block /cgi-bin/</label>
+        <label><input type="checkbox" id="robotDisallowTmp"> Block /tmp/</label>
+      </div>
+      <div class="form-group">
+        <label>Sitemap URL</label>
+        <input type="text" id="robotSitemap" placeholder="https://example.com/sitemap.xml">
+      </div>
+      <div class="form-group">
+        <label>Crawl-delay (opsional)</label>
+        <input type="number" id="robotCrawlDelay" placeholder="Contoh: 10" min="1">
+      </div>
+      <button class="btn btn-primary" onclick="generateRobotsTxt()">Generate Robots.txt</button>
+      <div class="output-area" id="robotOutput" style="display:none;">
+        <div class="output-header">
+          <h3>Hasil</h3>
+          <button class="btn btn-sm" onclick="copyOutput('robotOutput')">📋 Copy</button>
+        </div>
+        <pre><code id="robotCode"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SITEMAP GENERATOR -->
+  <section id="sitemap" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🗺️ XML Sitemap Generator</h2>
+      <p class="tool-desc">Generate sitemap XML untuk website Anda</p>
+      <div id="sitemapUrls">
+        <div class="form-group sitemap-url-row">
+          <label>URL 1</label>
+          <div class="input-row">
+            <input type="text" class="sitemap-url" placeholder="https://example.com/">
+            <select class="sitemap-priority">
+              <option value="1.0">1.0 (Very High)</option>
+              <option value="0.8" selected>0.8 (High)</option>
+              <option value="0.6">0.6 (Medium)</option>
+              <option value="0.4">0.4 (Low)</option>
+              <option value="0.2">0.2 (Very Low)</option>
+            </select>
+            <select class="sitemap-changefreq">
+              <option value="daily">Daily</option>
+              <option value="weekly" selected>Weekly</option>
+              <option value="monthly">Monthly</option>
+              <option value="yearly">Yearly</option>
+              <option value="never">Never</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <button class="btn btn-sm" onclick="addSitemapUrl()">+ Tambah URL</button>
+      <br><br>
+      <button class="btn btn-primary" onclick="generateSitemap()">Generate Sitemap</button>
+      <div class="output-area" id="sitemapOutput" style="display:none;">
+        <div class="output-header">
+          <h3>Hasil</h3>
+          <button class="btn btn-sm" onclick="copyOutput('sitemapOutput')">📋 Copy</button>
+        </div>
+        <pre><code id="sitemapCode"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCHEMA MARKUP -->
+  <section id="schema" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🏷️ Schema Markup Generator</h2>
+      <p class="tool-desc">Generate structured data JSON-LD</p>
+      <div class="form-group">
+        <label>Schema Type</label>
+        <select id="schemaType" onchange="updateSchemaForm()">
+          <option value="Article">Article</option>
+          <option value="LocalBusiness">Local Business</option>
+          <option value="Product">Product</option>
+          <option value="FAQ">FAQ</option>
+          <option value="HowTo">How To</option>
+          <option value="Organization">Organization</option>
+        </select>
+      </div>
+      <div id="schemaFields"></div>
+      <button class="btn btn-primary" onclick="generateSchema()">Generate Schema</button>
+      <div class="output-area" id="schemaOutput" style="display:none;">
+        <div class="output-header">
+          <h3>Hasil</h3>
+          <button class="btn btn-sm" onclick="copyOutput('schemaOutput')">📋 Copy</button>
+        </div>
+        <pre><code id="schemaCode"></code></pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- HEADING CHECKER -->
+  <section id="heading-check" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">📑 Heading Structure Checker</h2>
+      <p class="tool-desc">Periksa struktur heading (H1-H6) dari HTML</p>
+      <div class="form-group">
+        <label>HTML Content / URL (paste kode HTML)</label>
+        <textarea id="headingHtml" rows="8" placeholder="Paste HTML kode di sini...&#10;&#10;Contoh:&#10;<h1>Judul Utama</h1>&#10;<h2>Sub Judul</h2>&#10;<h3>Detail</h3>"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="checkHeadings()">Periksa Heading</button>
+      <div class="output-area" id="headingOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil</h3></div>
+        <div id="headingResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORD COUNTER -->
+  <section id="word-counter" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🔢 Word Counter & Text Analyzer</h2>
+      <p class="tool-desc">Hitung kata, karakter, kalimat, dan paragraf</p>
+      <div class="form-group">
+        <label>Teks</label>
+        <textarea id="wcText" rows="8" placeholder="Paste atau ketik teks di sini..." oninput="countWords()"></textarea>
+      </div>
+      <div class="output-area" id="wcOutput">
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-value" id="wcWords">0</span>
+            <span class="stat-label">Kata</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="wcChars">0</span>
+            <span class="stat-label">Karakter</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="wcCharsNoSpace">0</span>
+            <span class="stat-label">Tanpa Spasi</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="wcSentences">0</span>
+            <span class="stat-label">Kalimat</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="wcParagraphs">0</span>
+            <span class="stat-label">Paragraf</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value" id="wcReadTime">0m</span>
+            <span class="stat-label">Waktu Baca</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LINK CHECKER -->
+  <section id="link-checker" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🔗 Link Checker</h2>
+      <p class="tool-desc">Ekstrak dan analisis semua link dari HTML</p>
+      <div class="form-group">
+        <label>HTML Content</label>
+        <textarea id="linkHtml" rows="8" placeholder="Paste HTML kode di sini..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="checkLinks()">Cek Links</button>
+      <div class="output-area" id="linkOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil</h3></div>
+        <div id="linkResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BACKLINK ANALYZER -->
+  <section id="backlink-analyzer" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">🔗 Backlink Analyzer</h2>
+      <p class="tool-desc">Analisis profil backlink dari kode HTML untuk audit SEO</p>
+      <div class="form-group">
+        <label>HTML Content (dari halaman yang link ke Anda)</label>
+        <textarea id="blHtml" rows="8" placeholder="Paste HTML halaman yang berisi link ke website Anda..."></textarea>
+      </div>
+      <div class="form-group">
+        <label>Target Domain Anda</label>
+        <input type="text" id="blDomain" placeholder="example.com">
+      </div>
+      <button class="btn btn-primary" onclick="analyzeBacklinks()">Analisis Backlink</button>
+      <div class="output-area" id="blOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil Analisis Backlink</h3></div>
+        <div id="blResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PAGE SPEED ANALYZER -->
+  <section id="page-speed" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">⚡ Page Speed Analyzer</h2>
+      <p class="tool-desc">Analisis elemen HTML yang mempengaruhi kecepatan halaman</p>
+      <div class="form-group">
+        <label>HTML Content</label>
+        <textarea id="psHtml" rows="10" placeholder="Paste HTML kode lengkap halaman di sini..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="analyzePageSpeed()">Analisis Kecepatan</button>
+      <div class="output-area" id="psOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil Analisis</h3></div>
+        <div id="psResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOBILE FRIENDLY CHECKER -->
+  <section id="mobile-check" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">📱 Mobile Friendly Checker</h2>
+      <p class="tool-desc">Periksa apakah HTML sudah mobile-friendly</p>
+      <div class="form-group">
+        <label>HTML Content (termasuk <head>)</label>
+        <textarea id="mfHtml" rows="10" placeholder="Paste HTML kode lengkap di sini...&#10;&#10;Sertakan bagian <head> untuk memeriksa viewport & meta tags"></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="checkMobileFriendly()">Cek Mobile Friendly</button>
+      <div class="output-area" id="mfOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil Pemeriksaan</h3></div>
+        <div id="mfResult"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOCIAL MEDIA PREVIEW -->
+  <section id="social-preview" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">📱 Social Media Preview</h2>
+      <p class="tool-desc">Preview tampilan link di Facebook, Twitter, dan WhatsApp</p>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Title</label>
+          <input type="text" id="smTitle" placeholder="Judul halaman" oninput="updateSocialPreview()">
+        </div>
+        <div class="form-group">
+          <label>URL</label>
+          <input type="text" id="smUrl" placeholder="https://example.com" oninput="updateSocialPreview()">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Description</label>
+        <textarea id="smDesc" rows="2" placeholder="Deskripsi halaman" oninput="updateSocialPreview()"></textarea>
+      </div>
+      <div class="form-group">
+        <label>Image URL</label>
+        <input type="text" id="smImage" placeholder="https://example.com/image.jpg" oninput="updateSocialPreview()">
+      </div>
+      <div class="output-area" id="smOutput">
+        <div class="social-previews">
+          <!-- Facebook Preview -->
+          <div class="social-preview-card">
+            <h3>Facebook</h3>
+            <div class="fb-preview">
+              <div class="fb-image" id="fbImage">
+                <span id="fbImageText">Masukkan URL gambar</span>
+              </div>
+              <div class="fb-content">
+                <div class="fb-url" id="fbUrl">example.com</div>
+                <div class="fb-title" id="fbTitle">Judul Halaman</div>
+                <div class="fb-desc" id="fbDesc">Deskripsi halaman akan muncul di sini.</div>
+              </div>
+            </div>
+          </div>
+          <!-- Twitter Preview -->
+          <div class="social-preview-card">
+            <h3>Twitter / X</h3>
+            <div class="tw-preview">
+              <div class="tw-image" id="twImage">
+                <span id="twImageText">Masukkan URL gambar</span>
+              </div>
+              <div class="tw-content">
+                <div class="tw-title" id="twTitle">Judul Halaman</div>
+                <div class="tw-desc" id="twDesc">Deskripsi halaman akan muncul di sini.</div>
+                <div class="tw-url" id="twUrl">example.com</div>
+              </div>
+            </div>
+          </div>
+          <!-- WhatsApp Preview -->
+          <div class="social-preview-card">
+            <h3>WhatsApp</h3>
+            <div class="wa-preview">
+              <div class="wa-image" id="waImage">
+                <span id="waImageText">Masukkan URL gambar</span>
+              </div>
+              <div class="wa-content">
+                <div class="wa-title" id="waTitle">Judul Halaman</div>
+                <div class="wa-desc" id="waDesc">Deskripsi halaman akan muncul di sini.</div>
+                <div class="wa-url" id="waUrl">example.com</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="og-code-output" id="ogCodeOutput" style="display:none;">
+          <div class="output-header">
+            <h3>OG Meta Tags</h3>
+            <button class="btn btn-sm" onclick="copyOgTags()">📋 Copy</button>
+          </div>
+          <pre><code id="ogCode"></code></pre>
+        </div>
+        <button class="btn btn-sm" onclick="generateOgCode()" style="margin-top:0.75rem;">Generate OG Meta Tags</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- READABILITY -->
+  <section id="readability" class="tool-section">
+    <div class="tool-card">
+      <h2 class="tool-title">📖 Readability Checker</h2>
+      <p class="tool-desc">Analisis keterbacaan konten menggunakan metode Flesch Reading Ease</p>
+      <div class="form-group">
+        <label>Teks / Konten</label>
+        <textarea id="readText" rows="8" placeholder="Paste atau ketik teks konten di sini..."></textarea>
+      </div>
+      <button class="btn btn-primary" onclick="checkReadability()">Analisis Keterbacaan</button>
+      <div class="output-area" id="readOutput" style="display:none;">
+        <div class="output-header"><h3>Hasil</h3></div>
+        <div id="readResult"></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="footer">
+  <p>SEO Tools Specialist &copy; 2026 | 16 tools SEO marketing | Semua tool berjalan di browser Anda</p>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
